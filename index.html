@@ -426,7 +426,7 @@ function raffView(){
   <p class="lead">Der Raff ist ein hölzerner Rückentragkorb; die Bratschla ist sein Ledertragriemen (Jahresheft 1985, S. 489). An einigen Stationen bekommt Chrischli etwas dazu.</p><div class="wallet">${COIN}<div><b>Geldbeutel: ${batzen} Batzen</b><span>Rekord: ${rec} Batzen</span></div></div><ul class="raffl">${rows}</ul></section>`;
 }
 
-const KEY='obersaxer-raetsel-v5';const NEEDST=2;
+const KEY='obersaxer-raetsel-v5';const needSt=()=>mode==='kurz'?1:2;
 let lit=0,best={},sel=null,crossed=[],gate=null,forest=false,batzen=20,rec=20,mode=null,paid=new Set(),done=[],tagwerk={date:'',paid:{}};
 try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');lit=Math.min(s.lit||0,ST.length);best=s.best||{};crossed=s.crossed||[];gate=s.gate??null;forest=!!s.forest;batzen=s.batzen??20;rec=s.rec??batzen;mode=MODES[s.mode]?s.mode:null;paid=new Set(s.paid||[]);done=s.done||[];tagwerk=s.tagwerk||{date:'',paid:{}}}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({lit,best,crossed,gate,forest,batzen,rec,mode,paid:[...paid],done,tagwerk}))}catch(e){}};
@@ -490,10 +490,11 @@ function scene(){
 }
 
 function blocker(){const b=B.findIndex(b=>b.after+1===lit);return b>=0&&!crossed.includes(b)?b:-1}
+function advanceIfDone(){if(lit<ST.length&&gate==null&&done.length>=needSt()){const g=lit;lit++;sel=null;done=[];const bl=blocker();if(bl>=0)gate=bl;earn(stationParts(g).reduce((a,p)=>a+p[1],0));save();scene()}}
 function progress(){if(lit>=ST.length)return '';const s=ST[lit];
   if(gate!=null)return `<p class="lock">Vor dieser Station fliesst ein Bach. Benenne ihn zuerst, dann kannst du die Kategorien für diese Station spielen.</p>`;
   const nm=k=>k==='w'?'Buchstabensalat':k==='m'?'Grosses Rätsel':CATS[k].n;
-  return `<div class="stprog"><b>${done.length} von ${NEEDST} Kategorien bestanden</b><span>${done.length?done.map(k=>'✓ '+nm(k)).join(' · '):'Wähle unten eine beliebige Kategorie.'}</span><div class="dots">${Array.from({length:NEEDST},(_,j)=>`<i class="${j<done.length?'on':''}"></i>`).join('')}</div></div><p class="lock">Bestehe ${NEEDST} verschiedene Kategorien, dann erreicht Chrischli diese Station. Den ganzen Steckbrief gibt es danach.</p>`}
+  return `<div class="stprog"><b>${done.length} von ${needSt()} ${needSt()===1?'Kategorie':'Kategorien'} bestanden</b><span>${done.length?done.map(k=>'✓ '+nm(k)).join(' · '):'Wähle unten eine beliebige Kategorie.'}</span><div class="dots">${Array.from({length:needSt()},(_,j)=>`<i class="${j<done.length?'on':''}"></i>`).join('')}</div></div><p class="lock">Bestehe ${needSt()===1?'eine Kategorie':needSt()+' verschiedene Kategorien'}, dann erreicht Chrischli diese Station. Den ganzen Steckbrief gibt es danach.</p>`}
 function card(){
   const top=Math.min(lit,ST.length-1),i=Math.min(sel??top,top),s=ST[i],on=i<lit;
   const icon=s.t==='b'?'♜':(s.t==='p'?'★':'✝');
@@ -504,13 +505,13 @@ function card(){
 }
 
 function home(){
-  const play=lit<ST.length,cs=k=>play&&done.includes(k)?'isdone':play&&gate!=null?'locked':'',cd=k=>cs(k)?'disabled':'';
+  const play=lit<ST.length,past=play&&sel!=null&&sel<lit,cs=k=>past?'locked':play&&done.includes(k)?'isdone':play&&gate!=null?'locked':'',cd=k=>cs(k)?'disabled':'';
   const c=k=>{const n=Q.filter(q=>q.cat===k).length;
     return `<button class="cat mat wood ${cs(k)}" data-go="${k}" ${cd(k)}><span class="badge">${best[bk(k)]!=null?best[bk(k)]+'/'+cnt(k):cnt(k)}</span><h3>${CATS[k].n}</h3><small>${CATS[k].d} · ${n} Fragen</small></button>`};
   const gb=gate!=null?`<section class="gatecard"><h2>Ein Bach versperrt den Weg</h2><p>Zwischen ${esc(ST[B[gate].after].n)} und ${esc(ST[B[gate].after+1].n)} fliesst ein Bach. Erst wenn du seinen Namen weisst, kannst du die Kategorien für ${esc(ST[B[gate].after+1].n)} spielen.</p><div class="row"><button class="btn" id="gatego">Bach benennen</button></div></section>`:'';
   const mb=Object.entries(MODES).map(([id,m])=>`<button class="mode ${mode===id?'on':''}" data-mode="${id}" aria-pressed="${mode===id}"><b>${m.n}</b><span>${m.r} Fragen pro Runde · ${m.p} zum Bestehen</span></button>`).join('');
   const modebox=mode?`<section class="modebar"><span>Spiellänge:</span>${Object.entries(MODES).map(([id,m])=>`<button class="chip ${mode===id?'on':''}" data-mode="${id}" aria-pressed="${mode===id}">${m.n}</button>`).join('')}<small>${MD().r} Fragen pro Runde, ${MD().p} richtig zum Bestehen</small></section>`:`<section class="modepick pop"><p class="hello">«Grüezi, ich bin Chrischli! Hilfst du mir, von St. Anna bis zur Burg Saxenstein zu wandern?»</p><h2>Wie lange möchtest du spielen?</h2><p>Wähle, wie viele Fragen du pro Runde beantworten willst. Du kannst später jederzeit wechseln, dein Fortschritt bleibt erhalten.</p><div class="modes">${mb}</div></section>`;
-  const head=play?`<h2 class="sec">${gate!=null?'Kategorien gesperrt, bis der Bach benannt ist':`Kategorien für Station ${lit+1}: ${esc(ST[lit].n)}`}</h2>`:`<h2 class="sec">Rundgang vollendet: Spiele frei weiter</h2>`;
+  const head=past?`<h2 class="sec">Station ${sel+1} ist geschafft, ihre Kategorien sind gesperrt</h2><p class="pastnote">Weiter geht es bei Station ${lit+1}: ${esc(ST[lit].n)}. <button class="linkbtn" id="curst">Zur aktuellen Station</button></p>`:play?`<h2 class="sec">${gate!=null?'Kategorien gesperrt, bis der Bach benannt ist':`Kategorien für Station ${lit+1}: ${esc(ST[lit].n)}`}</h2>`:`<h2 class="sec">Rundgang vollendet: Spiele frei weiter</h2>`;
   app.innerHTML=`${gb}${modebox}${card()}${head}
   <div class="grid">${ORDER.map(c).join('')}
   <button class="cat mat wood ${cs('w')}" data-go="w" ${cd('w')}><span class="badge">${best[bk('w')]!=null?best[bk('w')]+'/'+cnt('w'):cnt('w')}</span><h3>Buchstabensalat</h3><small>Wörter aus Obersaxen ordnen · ${need('w')} von ${cnt('w')} zum Bestehen</small></button>
@@ -518,11 +519,11 @@ function home(){
   <section class="extra"><h2 class="sec">${COIN} Batzen verdienen</h2><p>Diese beiden zählen nicht für die Stationen. Hier verdienst du nur Batzen, zum Beispiel für Tipps.</p><div class="grid">
   <button class="cat mat stone" id="matchgo"><span class="badge">${best.match!=null?best.match+'/'+G.length:G.length}</span><h3>Kapellen zuordnen</h3><small>Alle ${G.length} Kapellen und Kirchen ihrem Ort zuteilen · einmalig 20 Batzen und Pilze und Beeren im Wald</small></button>
   <button class="cat mat stone" id="tagwerk"><span class="badge">${twCount()}/${JOBS.length}</span><h3>Chrischlis Tagwerk</h3><small>Sechs Arbeiten, jede bringt einmal pro Tag 5 bis 30 Batzen · heute ${twCount()} von ${JOBS.length} erledigt</small></button></div></section>
-  <div class="resetbox">${S.askReset?`<p><b>Wirklich ganz neu beginnen?</b> Alle leuchtenden Stationen, überquerten Bäche, Bestwerte, eingelöste Fragen und der Inhalt des Raffs werden gelöscht. Die Batzen beginnen wieder bei 20.</p><div class="row"><button class="btn danger" id="resetyes">Ja, alles zurücksetzen</button><button class="btn alt" id="resetno">Abbrechen</button></div>`:`<button class="btn alt" id="reset">Alle Antworten zurücksetzen und neu beginnen</button>`}</div><p class="sources"><b>Quellen:</b> Alle Fragen, Antworten, Erklärungen und Steckbriefe stammen aus den Jahresheften von Pro Supersaxa, Obersaxen, Jahrgänge ${DATA.span}. Bei jeder Antwort sind Heft, Artikel und gedruckte Seite angegeben. Die Hefte 1987 bis 2015 sind über alle Jahre durchnummeriert, darum stehen dort Seitenzahlen wie S. 1447. Die Karte des Rundgangs ist vereinfacht gezeichnet und nicht massstabsgetreu, die Stationen sind von Ost nach West geordnet.</p>`;
+  <div class="resetbox">${S.askReset?`<p><b>Wirklich ganz neu beginnen?</b> Alle leuchtenden Stationen, überquerten Bäche, Bestwerte, eingelöste Fragen und der Inhalt des Raffs werden gelöscht. Die Batzen beginnen wieder bei 20.</p><div class="row"><button class="btn danger" id="resetyes">Ja, alles zurücksetzen</button><button class="btn alt" id="resetno">Abbrechen</button></div>`:`<button class="btn alt" id="reset">Alle Antworten zurücksetzen und neu beginnen</button>`}</div><p class="sources"><b>Quellen:</b> Alle Fragen, Antworten, Erklärungen und Steckbriefe stammen aus den Jahresheften von Pro Supersaxa, Obersaxen, Jahrgänge ${DATA.span}. Bei jeder Antwort sind Heft, Artikel und gedruckte Seite angegeben. Die Hefte 1987 bis 2015 sind über alle Jahre durchnummeriert, darum stehen dort Seitenzahlen wie S. 1447.</p>`;
 }
 
 function scramble(w){const a=[...w];let b;do{b=shuffle(a)}while(b.join('')===w&&new Set(a).size>1);return b}
-function start(k){if(lit<ST.length&&(gate!=null||done.includes(k)))return;
+function start(k){if(lit<ST.length&&sel!=null&&sel<lit)return;if(lit<ST.length&&(gate!=null||done.includes(k)))return;
   let list,title;
   if(k==='w'){list=shuffle(W).slice(0,cnt('w')).map(o=>({t:'w',...o,letters:scramble(o.w),pick:[]}));title='Buchstabensalat'}
   else{const pool=k==='m'?Q:Q.filter(q=>q.cat===k);title=k==='m'?'Grosses Rätsel':CATS[k].n;
@@ -593,7 +594,7 @@ function result(){
   if(!S.fin)best[bk(k)]=Math.max(best[bk(k)]??0,sc);
   if(!S.fin){let gained=null,blocked=-1;
     const pass=sc>=need;let adv=false;
-    if(pass&&lit<ST.length&&gate==null&&!done.includes(k)){adv=true;done.push(k);if(done.length>=NEEDST){gained=lit;lit++;sel=null;done=[];blocked=blocker();if(blocked>=0)gate=blocked}}
+    if(pass&&lit<ST.length&&gate==null&&!done.includes(k)){adv=true;done.push(k);if(done.length>=needSt()){gained=lit;lit++;sel=null;done=[];blocked=blocker();if(blocked>=0)gate=blocked}}
     S.adv=adv;const parts=[];
     if(pass){parts.push(['Säckli: Antworten',S.earned]);S.keys.forEach(k=>paid.add(k))}else parts.push([S.earned?`Säckli verloren (${S.earned} Batzen), Runde nicht bestanden`:'Runde nicht bestanden',0]);
     if(pass&&adv){parts.push(['Runde bestanden',20]);if(sc===n)parts.push(['Ohne Fehler',30])}if(gained!=null)parts.push(...stationParts(gained));if(S.spent)parts.push(['Tipps und Joker',-S.spent]);
@@ -602,7 +603,7 @@ function result(){
   const r=sc/n;
   const msg=sc===n?'Perfekt! Du kennst Obersaxen wie deine Westentasche.':r>=.75?'Sehr gut, du bist ein echter Obersaxer Kenner.':r>=.5?'Gut gemacht. Mit einer zweiten Runde klappt es noch besser.':'Ein Anfang. Lies in den Heften nach und versuch es nochmals.';
   const head=gained===ST.length-1?'Am Ziel! Chrischli ist bei der Burg Saxenstein angekommen.':gained!=null?(ST[gained].special?`Die Pfarrkirche St. Peter und Paul leuchtet! Du hast die Hauptstation erreicht.`:`${ST[gained].n} leuchtet!`):msg;
-  const sub=gained!=null?`Station ${gained+1} von ${ST.length} ist erreicht. Ihren Steckbrief kannst du im Rundgang antippen und nachlesen.`+(blocked>=0?` Doch vor ${ST[B[blocked].after+1].n} fliesst ein Bach. Benenne ihn, bevor es weitergeht.`:gained<ST.length-1?` Nächste Station: ${ST[gained+1].n}.`:''):S.adv?`Bestanden! Das ist ${done.length} von ${NEEDST} Kategorien für ${ST[lit].n}. Wähle noch eine andere Kategorie.`:(sc>=need?(lit>=ST.length?'Bestanden! Der ganze Rundgang leuchtet schon.':'Bestanden.'):`Mit ${need} von ${n} richtigen ist die Runde bestanden und zählt für ${ST[Math.min(lit,ST.length-1)].n}.`);
+  const sub=gained!=null?`Station ${gained+1} von ${ST.length} ist erreicht. Ihren Steckbrief kannst du im Rundgang antippen und nachlesen.`+(blocked>=0?` Doch vor ${ST[B[blocked].after+1].n} fliesst ein Bach. Benenne ihn, bevor es weitergeht.`:gained<ST.length-1?` Nächste Station: ${ST[gained+1].n}.`:''):S.adv?`Bestanden! Das ist ${done.length} von ${needSt()} Kategorien für ${ST[lit].n}. Wähle noch eine andere Kategorie.`:(sc>=need?(lit>=ST.length?'Bestanden! Der ganze Rundgang leuchtet schon.':'Bestanden.'):`Mit ${need} von ${n} richtigen ist die Runde bestanden und zählt für ${ST[Math.min(lit,ST.length-1)].n}.`);
   const recap=S.log.map(l=>`<li><i class="${l.r?'y':'n'}">${l.r?'✓':'✗'}</i>${esc(l.t)}<span>${esc(l.s)}</span></li>`).join('');
   app.innerHTML=`<section class="res pop"><div class="big">${sc}/${n}</div><h2>${esc(head)}</h2><p>${esc(sub)}</p>${gained!=null?itemBox(gained):''}${bill(parts)}
   <div class="row">${blocked>=0?'<button class="btn" id="gatego">Bach benennen</button>':`<button class="btn" id="home">Weiter</button>`}</div>${(sc<need||lit>=ST.length)&&blocked<0?`<p class="again"><button class="linkbtn" id="again">Nochmals spielen</button><span>${sc<need?'Achtung: Die Batzen aus dieser Runde sind verloren. Ein neuer Versuch beginnt mit leerem Säckli.':'Achtung: Bereits eingelöste Fragen bringen keine Batzen mehr.'}</span></p>`:''}
@@ -629,7 +630,7 @@ function rulesView(){
   const M=Object.values(MODES),nb=' von ';
   app.innerHTML=`<div class="bar"><button class="btn alt" id="home">Übersicht</button></div><section class="q pop rules"><p class="tagrow"><b>Spielregeln</b><span>Kurz erklärt</span></p><h2>So wird gespielt</h2>
   <h3>Ziel</h3><p>Bring Chrischli, den Walser-Wanderer, von der Kapelle St. Anna bis zur Burg Saxenstein. Unterwegs liegen ${ST.length} Stationen.</p>
-  <h3>Ablauf</h3><ul><li>Wähle eine Kategorie und beantworte die Fragen.</li><li>Bestehst du ${NEEDST} verschiedene Kategorien, ist die Station geschafft und Chrischli zieht weiter.</li><li>Fliesst ein Bach vor der nächsten Station, nenne zuerst seinen Namen.</li><li>Geschaffte Stationen kannst du nachlesen, aber nicht mehr spielen.</li><li>An manchen Stationen findet Chrischli einen Gegenstand für seinen Raff. Tippe auf Chrischli, um den Raff zu öffnen.</li></ul>
+  <h3>Ablauf</h3><ul><li>Wähle eine Kategorie und beantworte die Fragen.</li><li>Bestehst du im Kurz-Quiz 1 Kategorie, im Normal- und Mega-Quiz 2 verschiedene Kategorien, ist die Station geschafft und Chrischli zieht weiter.</li><li>Fliesst ein Bach vor der nächsten Station, nenne zuerst seinen Namen.</li><li>Geschaffte Stationen kannst du nachlesen, aber nicht mehr spielen.</li><li>An manchen Stationen findet Chrischli einen Gegenstand für seinen Raff. Tippe auf Chrischli, um den Raff zu öffnen.</li></ul>
   <h3>Spiellänge</h3><p>Wähle oben, wie viele Fragen eine Runde hat. Du kannst jederzeit wechseln.</p><table class="rt"><tr><th></th>${M.map(m=>`<th>${m.n.replace('-','&#8209;')}</th>`).join('')}</tr><tr><td>Fragen pro Runde</td>${M.map(m=>`<td>${m.r}</td>`).join('')}</tr><tr><td>Richtig zum Bestehen</td>${M.map(m=>`<td>${m.p}</td>`).join('')}</tr></table>
   <h3>Antworten</h3><ul><li>Meistens wählst du eine von vier Antworten.</li><li>Manchmal entscheidest du «Stimmt» oder «Stimmt nicht», stellst eine Jahrzahl ein, verbindest Wörter mit ihrer Bedeutung oder errätst bei «Wer bin ich?» eine Station.</li><li>Beim Buchstabensalat ordnest du Buchstaben zu einem Wort.</li></ul>
   <h3>Batzen</h3><ul><li>Für jede richtige Antwort gibt es Batzen, meist 10. Sie kommen zuerst ins Säckli und erst in den Geldbeutel, wenn du die Runde bestehst.</li><li>Jede Frage bringt nur einmal Batzen.</li><li>Extra-Batzen gibt es für jede bestandene Kategorie (20, ohne Fehler 50), jede geschaffte Station (25), jeden Gegenstand (40 bis 100), einen Bach im ersten Versuch (15), «Kapellen zuordnen» ohne Fehler (20, einmalig) und das Ziel (${GOAL}).</li><li>Tipps kosten Batzen: Tipp 5, beim Buchstabensalat 5 und 10, «Halbe-halbe» 15. Dabei verschwinden zwei falsche Antworten.</li></ul>
@@ -864,7 +865,7 @@ document.getElementById('rulesbtn').addEventListener('click',showRules);
 app.addEventListener('click',e=>{
 
   const b=e.target.closest('button');if(!b)return;
-  if(b.dataset.mode){const first=!mode;mode=b.dataset.mode;save();render();if(first)document.querySelector('.card')?.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(b.dataset.mode){const first=!mode;mode=b.dataset.mode;advanceIfDone();save();render();if(first)document.querySelector('.card')?.scrollIntoView({behavior:'smooth',block:'start'});return}
   if(b.dataset.go){if(!mode){mode='normal';save()}start(b.dataset.go);return}
   if(b.dataset.mv){const i=Math.max(0,Math.min(ST.length-1,(sel??Math.min(lit,ST.length-1))+ +b.dataset.mv));sel=i;scene();render();const g=document.querySelector(`[data-st="${i}"]`);g&&g.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});return}
   if(b.id==='home'){S={v:'home'};sel=null;render();return}
