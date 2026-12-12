@@ -323,6 +323,7 @@ h2.sec{font-size:22px;margin:28px 0 10px}
 .extra{margin-top:30px;padding:16px 14px 6px;border-radius:16px;border:2px dashed var(--line);background:color-mix(in srgb,#e0a91c 7%,transparent)}
 .extra h2.sec{display:flex;align-items:center;gap:8px;margin:0 0 4px}.extra h2 .coin{width:24px;height:24px}
 .extra>p{margin:0 0 14px;color:var(--soft);font-size:15px}
+.holdbtn.warn{background:#b23a26;color:#fff;animation:bump .6s infinite}
 </style>
 <main class="wrap" id="app" aria-live="polite"></main>
 
@@ -650,11 +651,11 @@ const JOBS=[
   f:[['Auf Obersaxertiitsch heisst die Heidelbeere Plaubarri, die Erdbeere Arparri, die Himbeere Himparri und die Preiselbeere Griifla.','Jahresheft 1984, S. 442'],['Im August 1902 wurden zwei Frauen aus Trun zu je 10 Franken gebüsst, weil sie das amtliche Beerenlese-Verbot übertreten hatten.','Jahresheft 1984, S. 442']]},
  {k:'pflug',n:'Acker pflügen',ic:'🐴',d:'Das Pferd zieht, Chrischli führt den Pflug. Halte den Finger gedrückt, dann pflügt er eine Furche. Vor jedem Stein loslassen, sonst bleibt der Pflug hängen. 25 Sekunden.',
   f:[['Früher pflügte man mit zwei Geräten: zuerst mit dem Kriagg als Vorpflug, dann mit einem Nachpflug. So wurde bis etwa 1850 gearbeitet.','Jahresheft 1980, S. 239'],['Im Flachmoor Pifal bei Affeier fand man Getreidepollen, die sich auf etwa 400 v. Chr. datieren lassen.','Jahresheft 1982, S. 308']]},
- {k:'melken',n:'Kuh melken',ic:'<svg viewBox="0 0 40 40" class="jsvg"><ellipse cx="18" cy="21" rx="13" ry="8" fill="#8a5a33"/><ellipse cx="14" cy="19" rx="4" ry="3" fill="#fff"/><path d="M29 15 L37 14 L38 23 L31 24Z" fill="#8a5a33"/><path d="M31 15 Q29 9 33 8 M35 14 Q38 9 35 7" stroke="#f4efe4" stroke-width="2" fill="none"/><path d="M9 27 L9 37 M14 28 L14 37 M22 28 L22 37 M27 27 L27 37" stroke="#7a5236" stroke-width="3" stroke-linecap="round"/><ellipse cx="13" cy="29" rx="4" ry="2.5" fill="#f2b8c6"/></svg>',d:'Chrischli sitzt auf dem Melkstuhl. Tippe abwechselnd links und rechts, um den Eimer zu füllen. Landet eine Fliege auf der Kuh, tippe sie weg, sonst stampft die Kuh. 25 Sekunden.',
+ {k:'melken',n:'Kuh melken',ic:'<svg viewBox="0 0 40 40" class="jsvg"><ellipse cx="18" cy="21" rx="13" ry="8" fill="#8a5a33"/><ellipse cx="14" cy="19" rx="4" ry="3" fill="#fff"/><path d="M29 15 L37 14 L38 23 L31 24Z" fill="#8a5a33"/><path d="M31 15 Q29 9 33 8 M35 14 Q38 9 35 7" stroke="#f4efe4" stroke-width="2" fill="none"/><path d="M9 27 L9 37 M14 28 L14 37 M22 28 L22 37 M27 27 L27 37" stroke="#7a5236" stroke-width="3" stroke-linecap="round"/><ellipse cx="13" cy="29" rx="4" ry="2.5" fill="#f2b8c6"/></svg>',d:'Chrischli sitzt auf dem Melkstuhl. Tippe abwechselnd links und rechts. Der Eimer fasst nur 6 Liter: Giess ihn rechtzeitig in die Kanne, sonst läuft er über. Fliegen wegtippen, sonst stampft die Kuh. 25 Sekunden, Ziel 12 Liter.',
   f:[['Die frisch gemolkene Milch goss man früher aus dem Melkeimer durch die Folla. Das ist ein trichterförmiges Holzgefäss, mit Tannenreisig oder Wurzelfasern verstopft, das die Milch säuberte.','Jahresheft 1983, S. 362']]},
  {k:'holz',n:'Holz spalten',ic:'<svg viewBox="0 0 40 40" class="jsvg"><rect x="18" y="6" width="4.5" height="32" rx="2" fill="#7a4a2b" transform="rotate(30 20 22)"/><path d="M14 6 L26 4 L27 16 L16 15Z" fill="#9aa3a8" stroke="#555" transform="rotate(30 20 22)"/></svg>',d:'Der Strich wandert über den Balken. Tippe, wenn er im grünen Feld ist, dann spaltet die Axt das Scheit sauber. 8 Scheiter.',
   f:[['Für das Schulhaus wurde das Holz zeitweise vergeben, 1938 zum Beispiel «sägen und spalten für 45 Fr». 1949 baute man eine zentrale Holzfeuerheizung ein.','Jahresheft 1979, S. 208']]},
- {k:'brot',n:'Brot backen',ic:'<svg viewBox="0 0 40 40" class="jsvg"><ellipse cx="20" cy="24" rx="17" ry="10" fill="#c98a42" stroke="#5c3a1a" stroke-width="1.5"/><path d="M9 21 Q12 16 15 21 M17 19 Q20 14 23 19 M25 21 Q28 16 31 21" stroke="#7a4a20" stroke-width="2" fill="none"/></svg>',d:'Chrischli backt Roggenbrot im Backofen. Zuerst den Teig kneten, dann den Ofen heizen und das Brot goldbraun herausholen. Etwa 40 Sekunden.',
+ {k:'brot',n:'Brot backen',ic:'<svg viewBox="0 0 40 40" class="jsvg"><ellipse cx="20" cy="24" rx="17" ry="10" fill="#c98a42" stroke="#5c3a1a" stroke-width="1.5"/><path d="M9 21 Q12 16 15 21 M17 19 Q20 14 23 19 M25 21 Q28 16 31 21" stroke="#7a4a20" stroke-width="2" fill="none"/></svg>',d:'Chrischli backt Roggenbrot im Backofen. Zuerst den Teig kneten und dabei Mehl streuen, wenn er klebt, aber nicht zu viel. Dann den Ofen heizen und das Brot goldbraun herausholen. Etwa 40 Sekunden.',
   f:[['Der freistehende Backofen war der häufigste Typ in Obersaxen. Er gehörte meist einer Familie oder einer Hofgemeinschaft.','Jahresheft 1984, S. 437'],['Man buk Roggenbrot. Um 1920 begannen mehrere Hausfrauen, etwas Gerste und Tritig beizumischen.','Jahresheft 1985, S. 492'],['Die langen Anfeuerscheite für den Backofen hiessen Spacklata, kurze brauchte man für den Herd.','Jahresheft 1987, S. 601']]},
 ];
 let twStop=null;
@@ -684,6 +685,22 @@ function jobDone(score,txt){
 const chrFig=(arm='down')=>{const A={down:'M2 -37 L6 -22',up:'M2 -37 L10 -52',fwd:'M2 -37 L13 -30',hold:'M2 -37 L12 -40'}[arm];
  return `<path d="M-2 -20 L-4 0 M3 -20 L5 0" stroke="#3b2a1a" stroke-width="4" stroke-linecap="round"/><rect x="-7" y="-41" width="14" height="23" rx="4" fill="#2f5d3a"/><path d="M-7 -30 H7" stroke="#21452a" stroke-width="2"/><path d="${A}" stroke="#2f5d3a" stroke-width="4" stroke-linecap="round"/><circle cy="-47" r="6.5" fill="#f1c9a0"/><circle cx="3" cy="-48" r="1" fill="#333"/><path d="M-11 -51 L12 -51 L8 -53 L6 -60 Q0 -63 -5 -60 L-7 -53Z" fill="#6b4a2b"/>`};
 const chr=(x,y,sc,flip,arm)=>`<g transform="translate(${x} ${y}) scale(${flip?-sc:sc} ${sc})">${chrFig(arm)}</g>`;
+const horseFB=step=>{const a1=Math.sin(step)*14,leg=(d,px,py,ang,col)=>`<g transform="rotate(${ang.toFixed(1)} ${px} ${py})"><path d="${d}" fill="${col}"/></g>`;
+ const B='#8a5530',D='#4a2a14',M='#1f1510',H='#2a2018';
+ return `<path d="M64 80 C46 84 40 104 44 134 C40 146 50 150 54 142 C52 126 56 108 66 92Z" fill="${M}"/>`
+ +leg('M84 112 C76 130 78 142 82 152 L84 178 L95 178 L93 152 C94 140 100 128 106 118Z',95,116,a1*.8,D)
+ +leg('M150 112 L153 148 L152 178 L163 178 L164 148 L164 112Z',158,112,-a1,D)
+ +`<path d="M64 80 C82 66 112 70 132 68 C146 66 152 62 160 56 C174 42 190 24 204 18 L208 14 C220 16 234 30 246 54 C252 62 258 70 252 77 C248 81 240 80 234 76 C226 72 220 64 214 58 C206 66 196 82 188 98 C186 110 180 120 170 123 L104 125 C86 125 70 118 64 106 C58 96 58 86 64 80Z" fill="${B}"/>`
+ +`<path d="M240 60 C248 62 256 68 252 77 C248 81 240 80 234 76Z" fill="${D}" opacity=".45"/><ellipse cx="249" cy="69" rx="2" ry="1.4" fill="#111"/><ellipse cx="222" cy="34" rx="2.8" ry="2.2" fill="#111"/><path d="M212 20 C222 26 236 44 246 62 L241 64 C231 48 220 32 210 24Z" fill="#f4efe4"/>`
+ +`<path d="M204 18 L203 2 L212 14Z" fill="${B}" stroke="${D}" stroke-width="1"/><path d="M209 16 L212 3 L217 17Z" fill="${D}"/><path d="M206 14 C192 18 176 34 162 56 C158 62 152 64 148 64 C158 66 166 62 172 54 C182 40 194 28 210 22Z" fill="${M}"/><path d="M206 15 C214 16 216 22 212 26 C208 22 206 20 206 15Z" fill="${M}"/>`
+ +leg('M92 112 C84 128 86 142 90 152 L92 180 L104 180 L102 152 C102 140 108 128 114 118Z M90 166 L104 166 L104 180 L92 180Z',103,116,-a1*.8,B)
+ +leg('M164 112 C166 126 166 138 167 148 L166 180 L178 180 L178 148 C178 136 180 124 180 114Z',172,112,a1,B)
+ +`<g>${[[166,178],[92,180]].map(([x])=>'').join('')}</g>`
+ +leg('M90 166 L104 166 L104 180 L91 180Z',103,116,-a1*.8,'#f4efe4')+leg('M166 166 L178 166 L178 180 L166 180Z',172,112,a1,'#f4efe4')
+ +leg('M90 178 L105 178 L105 185 L90 185Z',103,116,-a1*.8,H)+leg('M165 178 L179 178 L179 185 L165 185Z',172,112,a1,H)
+ +leg('M83 176 L96 176 L96 183 L83 183Z',95,116,a1*.8,H)+leg('M151 176 L164 176 L164 183 L151 183Z',158,112,-a1,H)
+ +`<path d="M214 24 C222 40 232 58 238 72 M214 30 C226 34 238 40 248 60" stroke="#3b2414" stroke-width="2.2" fill="none"/><circle cx="238" cy="70" r="2.4" fill="#c8c8c0"/>`
+ +`<path d="M170 58 C182 70 188 92 182 110 L172 110 C176 92 170 74 162 64Z" fill="#6b3a1f" stroke="#3b2414" stroke-width="1.5"/><path d="M168 62 L176 56" stroke="#e0a91c" stroke-width="3"/>`};
 const svgEl=(w,h,inner)=>`<svg viewBox="0 0 ${w} ${h}" class="gsvg" role="img">${inner}</svg>`;
 function loop(fn){let id,last=performance.now(),on=true;const f=t=>{if(!on)return;const dt=Math.min(.05,(t-last)/1000);last=t;if(fn(dt)!==false)id=requestAnimationFrame(f)};id=requestAnimationFrame(f);twStop=()=>{on=false;cancelAnimationFrame(id)};return twStop}
 const GAMES={
@@ -733,13 +750,9 @@ const GAMES={
    const fu=furrow.map(([a,b])=>`<rect x="${a-sc}" y="${GY+2}" width="${Math.max(1,b-a)}" height="11" fill="#4a2e16"/>`).join('');
    const clods=Array.from({length:12},(_,i)=>{const x=((i*61-sc*1)%(W+40)+W+40)%(W+40)-20;return `<ellipse cx="${x}" cy="${GY+26+(i%3)*9}" rx="6" ry="3" fill="#7d5328"/>`}).join('');
    $('world').innerHTML=`<rect y="${GY}" width="${W}" height="${H-GY}" fill="#a8743f"/><rect y="${GY-4}" width="${W}" height="6" fill="#6aa84f"/>${clods}${fu}${st}`;
-   const lg=Math.sin(step)*7,lg2=Math.sin(step+Math.PI)*7,tip=tipDown()?GY+12:GY-6;
-   $('team').innerHTML=`<g transform="translate(${HX} ${GY-4})">
-     <path d="M-30 -40 Q-44 -30 -40 -10" stroke="#3b2414" stroke-width="5" fill="none"/>
-     <path d="M-22 -24 L${-24+lg} 0 M-14 -24 L${-12+lg2} 0 M18 -24 L${20+lg2} 0 M26 -24 L${28+lg} 0" stroke="#5a3b22" stroke-width="7" stroke-linecap="round"/>
-     <ellipse cx="2" cy="-40" rx="34" ry="18" fill="#7a4e2a"/><path d="M26 -50 L40 -78 L52 -74 L44 -46Z" fill="#7a4e2a"/><ellipse cx="50" cy="-76" rx="12" ry="8" fill="#7a4e2a"/><circle cx="52" cy="-79" r="1.8" fill="#111"/><path d="M40 -84 L43 -92 L46 -84" fill="#5a3b22"/><path d="M28 -56 Q34 -74 44 -86" stroke="#3b2414" stroke-width="4" fill="none"/>
-     <path d="M-6 -46 Q10 -52 26 -52" stroke="#2b1a0e" stroke-width="3" fill="none"/></g>
-     <path d="M${HX-28} ${GY-46} L${PX+20} ${GY-30}" stroke="#3b2414" stroke-width="2"/>
+   const tip=tipDown()?GY+12:GY-6;
+   $('team').innerHTML=`<g transform="translate(148 ${GY-100}) scale(.55)">${horseFB(step)}</g>
+     <path d="M244 ${GY-46} L${PX+20} ${GY-30}" stroke="#3b2414" stroke-width="2.5"/>
      <path d="M${PX+20} ${GY-30} L${PX} ${tip}" stroke="#7a4a2b" stroke-width="6" stroke-linecap="round"/><path d="M${PX-6} ${tip-4} L${PX+10} ${tip} L${PX-4} ${tip+6}Z" fill="#9aa3a8" stroke="#555"/>
      <path d="M${PX+14} ${GY-30} L${PX-26} ${tipDown()?GY-56:GY-64}" stroke="#7a4a2b" stroke-width="4" stroke-linecap="round"/>
      ${chr(PX-38,GY-2,1.55,false,'hold')}`;
@@ -772,24 +785,25 @@ const GAMES={
    <ellipse cx="${UX}" cy="${UY-8}" rx="24" ry="13" fill="#f2b8c6" stroke="#c9879a" stroke-width="2"/><rect id="tl" x="${UX-14}" y="${UY}" width="8" height="18" rx="4" fill="#e99aae"/><rect id="tr" x="${UX+6}" y="${UY}" width="8" height="18" rx="4" fill="#e99aae"/>
    <g id="drops"></g><path d="M${UX-26} 226 L${UX+26} 226 L${UX+21} 266 L${UX-21} 266Z" fill="#9aa3a8" stroke="#666" stroke-width="2"/><clipPath id="bk"><path d="M${UX-26} 226 L${UX+26} 226 L${UX+21} 266 L${UX-21} 266Z"/></clipPath><rect id="milk" clip-path="url(#bk)" x="${UX-30}" y="266" width="60" height="0" fill="#fffef6"/></g>
    <rect x="128" y="248" width="34" height="6" fill="#7a4a2b"/><path d="M145 254 L145 282" stroke="#7a4a2b" stroke-width="6"/>${chr(146,252,1.75,false,'fwd')}
-   <g id="fly"></g><text id="gtxt" x="${W/2}" y="292" text-anchor="middle" font-size="16" font-weight="700" fill="#3b3229"></text>`)+`<div class="pbtn"><button class="btn alt" id="mk-l">Links</button><button class="btn alt" id="mk-r">Rechts</button></div><p class="gnote" id="gn">Abwechselnd links und rechts tippen. Landet eine Fliege auf der Kuh, tippe sie weg!</p>`;
-  const $=id=>el.querySelector('#'+id);let T=25,L=0,last=null,lock=0,over=false,kicks=0,flash={l:0,r:0},tail=0,fly=null,flyT=3+Math.random()*2,shoo=0;const GOAL=12;
-  const draw=()=>{const h=Math.min(1,L/GOAL)*38;$('milk').setAttribute('y',266-h);$('milk').setAttribute('height',h);
+   <path d="M22 206 L58 206 L60 250 L20 250Z" fill="#c9ccd0" stroke="#666" stroke-width="2"/><path d="M30 206 L32 194 L48 194 L50 206Z" fill="#b5b9bd" stroke="#666" stroke-width="2"/><clipPath id="cn"><path d="M22 206 L58 206 L60 250 L20 250Z"/></clipPath><rect id="canmilk" clip-path="url(#cn)" x="18" y="250" width="44" height="0" fill="#fffef6"/><text x="40" y="232" text-anchor="middle" font-size="11" font-weight="700" fill="#555">Kanne</text><g id="pour"></g><g id="fly"></g><text id="gtxt" x="${W/2}" y="292" text-anchor="middle" font-size="16" font-weight="700" fill="#3b3229"></text>`)+`<div class="pbtn"><button class="btn alt" id="mk-l">Links</button><button class="btn alt" id="mk-r">Rechts</button></div><button class="btn holdbtn" id="mk-pour">In die Kanne giessen</button><p class="gnote" id="gn">Abwechselnd links und rechts tippen. Der Eimer fasst 6 Liter, giess ihn rechtzeitig in die Kanne. Fliegen wegtippen!</p>`;
+  const $=id=>el.querySelector('#'+id);let T=25,L=0,B=0,C=0,spill=0,pour=0,last=null,lock=0,over=false,kicks=0,flash={l:0,r:0},tail=0,fly=null,flyT=3+Math.random()*2,shoo=0;const GOAL=12,CAP=6;
+  const draw=()=>{L=B+C;const h=Math.min(1,B/CAP)*38;$('canmilk').setAttribute('y',250-Math.min(1,C/GOAL)*44);$('canmilk').setAttribute('height',Math.min(1,C/GOAL)*44);$('pour').innerHTML=pour>0?`<path d="M62 202 Q90 170 120 196" stroke="#fffef6" stroke-width="5" fill="none" opacity="${pour}"/>`:'';$('mk-pour').disabled=B<=0||lock>0;$('mk-pour').classList.toggle('warn',B>=CAP);$('milk').setAttribute('y',266-h);$('milk').setAttribute('height',h);
    $('tl').setAttribute('height',18-flash.l*5);$('tr').setAttribute('height',18-flash.r*5);
    $('drops').innerHTML=(flash.l>0?`<line x1="${UX-10}" y1="${UY+16}" x2="${UX-6}" y2="${262-h}" stroke="#fff" stroke-width="3" opacity="${flash.l}"/>`:'')+(flash.r>0?`<line x1="${UX+10}" y1="${UY+16}" x2="${UX+6}" y2="${262-h}" stroke="#fff" stroke-width="3" opacity="${flash.r}"/>`:'');
    const a=Math.sin(tail)*18;$('tail').innerHTML=`<g transform="rotate(${a} 66 138)"><path d="M66 138 Q52 170 58 212" stroke="#7a5236" stroke-width="5" fill="none"/><ellipse cx="58" cy="216" rx="6" ry="10" fill="#3b2414"/></g>`;
    $('fly').innerHTML=fly?`<g data-fly="1" style="cursor:pointer" transform="translate(${fly.x} ${fly.y})"><circle r="22" fill="transparent"/><ellipse cx="-5" cy="-5" rx="6" ry="3.5" fill="#cfe6f5" opacity=".9" transform="rotate(-30 -5 -5)"/><ellipse cx="5" cy="-5" rx="6" ry="3.5" fill="#cfe6f5" opacity=".9" transform="rotate(30 5 -5)"/><ellipse rx="5" ry="4" fill="#111"/></g>`:'';
-   $('gtxt').textContent=`Zeit: ${Math.ceil(T)} s · Milch: ${L.toFixed(1)} von ${GOAL} Litern`};
+   $('gtxt').textContent=`Zeit: ${Math.ceil(T)} s · Eimer: ${B.toFixed(1)} von ${CAP} l · Kanne: ${C.toFixed(1)} l`};
   draw();if(!done)return;
-  const stamp=(msg)=>{L=Math.max(0,L-.8);lock=.6;kicks++;$('gn').textContent=msg;const s=el.querySelector('.gsvg');s.classList.add('kick');setTimeout(()=>s.classList.remove('kick'),300)};
-  const tap=s=>e=>{e.preventDefault();if(over||lock>0)return;if(last===s){stamp('Muh! Die Kuh stampft. Immer abwechselnd tippen!')}else{L+=.3;flash[s]=1;$('gn').textContent='Gut so!'}last=s;draw()};
+  const stamp=(msg)=>{B=Math.max(0,B-.8);lock=.6;kicks++;$('gn').textContent=msg;const s=el.querySelector('.gsvg');s.classList.add('kick');setTimeout(()=>s.classList.remove('kick'),300)};
+  const tap=s=>e=>{e.preventDefault();if(over||lock>0)return;if(last===s){stamp('Muh! Die Kuh stampft. Immer abwechselnd tippen!')}else{flash[s]=1;if(B>=CAP){spill+=.22;$('gn').textContent='Der Eimer läuft über! Schnell in die Kanne giessen.'}else{B=Math.min(CAP,B+.22);$('gn').textContent=B>=CAP?'Der Eimer ist voll!':'Gut so!'}}last=s;draw()};
+  $('mk-pour').addEventListener('pointerdown',e=>{e.preventDefault();if(over||lock>0||B<=0)return;C+=B;B=0;lock=1;pour=1;$('gn').textContent='Chrischli giesst die Milch in die Kanne …';draw()});
   $('mk-l').addEventListener('pointerdown',tap('l'));$('mk-r').addEventListener('pointerdown',tap('r'));
   el.querySelector('svg').addEventListener('pointerdown',e=>{if(e.target.closest('[data-fly]')&&fly){fly=null;shoo++;flyT=2.5+Math.random()*3;$('gn').textContent='Fliege verscheucht!';draw()}});
-  loop(dt=>{if(over)return false;T-=dt;lock-=dt;tail+=dt*(fly?9:2.5);flash.l=Math.max(0,flash.l-dt*4);flash.r=Math.max(0,flash.r-dt*4);
+  loop(dt=>{if(over)return false;T-=dt;lock-=dt;tail+=dt*(fly?9:2.5);pour=Math.max(0,pour-dt);flash.l=Math.max(0,flash.l-dt*4);flash.r=Math.max(0,flash.r-dt*4);
    if(!fly){flyT-=dt;if(flyT<=0){fly={x:175+Math.random()*100,y:155+Math.random()*35,t:2.5};$('gn').textContent='Eine Fliege! Schnell wegtippen.'}}
    else{fly.t-=dt;fly.x+=Math.sin(T*20)*.6;if(fly.t<=0){fly=null;flyT=2.5+Math.random()*3;stamp('Die Fliege hat die Kuh gestochen, sie stampft. Etwas Milch ist verschüttet.')}}
    draw();
-   if(T<=0||L>=GOAL){over=true;done(Math.min(1,L/GOAL),`${L.toFixed(1)} Liter Milch im Eimer, ${shoo} ${shoo===1?'Fliege':'Fliegen'} verscheucht${kicks?`, die Kuh hat ${kicks}-mal gestampft`:''}.`);return false}});
+   if(T<=0||B+C>=GOAL){over=true;L=B+C;done(Math.min(1,L/GOAL),`${L.toFixed(1)} Liter Milch gemolken${spill>0?`, ${spill.toFixed(1)} Liter übergelaufen`:''}, ${shoo} ${shoo===1?'Fliege':'Fliegen'} verscheucht${kicks?`, die Kuh hat ${kicks}-mal gestampft`:''}.`);return false}});
  },
  holz(el,done){
   const W=340,H=300;
@@ -811,12 +825,13 @@ const GAMES={
   const W=340,H=300;
   el.innerHTML=svgEl(W,H,`<rect width="${W}" height="${H}" fill="#efe3cc"/><rect y="250" width="${W}" height="50" fill="#b99a6e"/><g id="scene"></g><text id="gtxt" x="${W/2}" y="290" text-anchor="middle" font-size="16" font-weight="700" fill="#3b3229"></text>`)+`<div id="bctl"></div><p class="gnote" id="gn"></p>`;
   const $=id=>el.querySelector('#'+id);
-  let ph=1,t=0,knead=0,lastX=null,sq=0,temp=.35,inZone=0,tot=0,logs=0,bake=0,bspeed=.13,s1=0,s2=0,s3=0,over=false,pause=0,arm='down';
+  let ph=1,t=0,knead=0,stick=.45,flour=0,warned=0,lastX=null,sq=0,temp=.35,inZone=0,tot=0,logs=0,bake=0,bspeed=.13,s1=0,s2=0,s3=0,over=false,pause=0,arm='down';
   const loaf=(x,y,c)=>`<g transform="translate(${x} ${y})"><ellipse cx="0" cy="0" rx="34" ry="17" fill="${c}" stroke="#5c3a1a" stroke-width="1.5"/><path d="M-18 -6 Q-12 -12 -6 -6 M-4 -8 Q2 -14 8 -8 M10 -6 Q16 -12 22 -6" stroke="#00000033" stroke-width="2" fill="none"/></g>`;
   const col=b=>{const c=[[235,214,170],[214,160,80],[150,90,40],[45,30,20]];const k=Math.min(2.999,b*2.2),i=Math.floor(k),f=k-i;const m=c[i].map((v,j)=>Math.round(v+(c[i+1][j]-v)*f));return `rgb(${m})`};
   const oven=(glow)=>`<path d="M140 250 L140 150 Q210 84 280 150 L280 250Z" fill="#c9c2b4" stroke="#7d7466" stroke-width="3"/><path d="M150 150 Q210 96 270 150" fill="none" stroke="#a59c8c" stroke-width="2"/><path d="M182 250 L182 196 Q210 172 238 196 L238 250Z" fill="#2b1a0e"/><path d="M186 250 L186 200 Q210 180 234 200 L234 250Z" fill="rgb(${Math.round(120+135*glow)},${Math.round(40+120*glow*glow)},20)" opacity="${.25+.75*glow}"/><path d="M130 150 L290 150 L280 140 L140 140Z" fill="#7a4a2b"/>`;
   const draw=()=>{let g='';
-   if(ph===1){g+=`${chr(100,250,2.05,false,'fwd')}<rect x="80" y="204" width="200" height="12" rx="3" fill="#8a5a33"/><path d="M98 216 L94 250 M262 216 L266 250" stroke="#6b4425" stroke-width="8"/><ellipse cx="${158+sq*5}" cy="${190+Math.abs(sq)*1.5}" rx="${32+Math.abs(sq)*7}" ry="${15-Math.abs(sq)*3}" fill="${knead>=1?'#f1dcb0':'#e6cfa0'}" stroke="#b59a6a" stroke-width="1.5"/>${knead<1?`<path d="M144 187 q5 -4 10 0 M164 192 q5 -4 10 0" stroke="#c7ac78" fill="none" stroke-width="2"/>`:''}
+   if(ph===1){g+=`${chr(100,250,2.05,false,'fwd')}<rect x="80" y="204" width="200" height="12" rx="3" fill="#8a5a33"/><path d="M98 216 L94 250 M262 216 L266 250" stroke="#6b4425" stroke-width="8"/><ellipse cx="${158+sq*5}" cy="${190+Math.abs(sq)*1.5}" rx="${32+Math.abs(sq)*7}" ry="${15-Math.abs(sq)*3}" fill="${stick>.8?'#d8bd84':stick<.2?'#f3e6c6':knead>=1?'#f1dcb0':'#e6cfa0'}" stroke="#b59a6a" stroke-width="1.5"/>${stick>.8?`<path d="M140 186 q8 -6 16 0 M162 190 q8 -6 16 0" stroke="#fff" opacity=".6" fill="none" stroke-width="2.5"/><path d="M150 205 q2 8 0 12 M170 205 q2 6 0 10" stroke="#d8bd84" stroke-width="4" stroke-linecap="round"/>`:stick<.2?`<path d="M140 184 l6 6 l-3 5 M168 186 l-5 6 l4 4 M156 196 l4 -5" stroke="#a8906a" fill="none" stroke-width="1.8"/>`:knead<1?`<path d="M144 187 q5 -4 10 0 M164 192 q5 -4 10 0" stroke="#c7ac78" fill="none" stroke-width="2"/>`:''}${flour>0?Array.from({length:14},(_,i)=>`<circle cx="${130+((i*37)%60)}" cy="${150+((i*23)%40)+(1-flour)*20}" r="2" fill="#fff" opacity="${flour}"/>`).join(''):''}
+     <text x="28" y="54" text-anchor="middle" font-size="11" font-weight="700" fill="#3b3229">klebrig</text><rect x="20" y="60" width="16" height="120" rx="8" fill="#fff" stroke="#7a4a2b" stroke-width="2"/><rect x="22" y="${62+116*.2}" width="12" height="${116*.6}" fill="#cfe9a8"/><circle cx="28" cy="${62+116*(1-Math.min(1,stick))}" r="8" fill="${stick>.8||stick<.2?'#d24a2a':'#3c9a4a'}" stroke="#fff" stroke-width="2"/><text x="28" y="196" text-anchor="middle" font-size="11" font-weight="700" fill="#3b3229">trocken</text>
      <rect x="20" y="20" width="300" height="16" rx="8" fill="#fff" stroke="#7a4a2b" stroke-width="2"/><rect x="22" y="22" width="${296*Math.min(1,knead)}" height="12" rx="6" fill="#6abf5a"/>`;$('gtxt').textContent=`Teig kneten: noch ${Math.max(0,Math.ceil(10-t))} s`}
    if(ph===2){const glow=Math.min(1,temp);g+=oven(glow)+`<g>${Array.from({length:Math.min(logs,8)},(_,i)=>`<rect x="${196+(i%3)*9}" y="${236-Math.floor(i/3)*7}" width="18" height="6" rx="3" fill="#7a4a2b" transform="rotate(${(i%2?-8:8)} 210 240)"/>`).join('')}</g>${chr(104,250,1.7,false,arm)}
      <rect x="300" y="60" width="18" height="170" rx="9" fill="#fff" stroke="#7a4a2b" stroke-width="2"/><rect x="302" y="${62+168*(1-.8)}" width="14" height="${168*.25}" fill="#cfe9a8"/><rect x="302" y="${62+168*(1-Math.min(1,temp))}" width="14" height="${168*Math.min(1,temp)}" rx="6" fill="${temp>.8||temp<.55?'#d24a2a':'#3c9a4a'}" opacity=".85"/>`;
@@ -824,14 +839,15 @@ const GAMES={
    if(ph===3){g+=oven(.7)+loaf(210,232,col(bake))+`<path d="M92 232 L188 232" stroke="#7a4a2b" stroke-width="5"/><rect x="180" y="226" width="22" height="10" fill="#9a6a3a"/>`+chr(84,250,1.7,false,'fwd');$('gtxt').textContent=bake<.6?'Das Brot ist noch bleich …':bake<.92?'Es wird langsam braun …':bake<1.08?'Goldbraun!':'Es wird dunkel …'}
    if(ph===4){g+=oven(.4)+loaf(110,236,col(bake))+chr(60,250,1.7,false,'fwd')}
    $('scene').innerHTML=g};
-  const ctl=()=>{$('bctl').innerHTML=ph===2?'<button class="btn holdbtn" id="bk-log">Scheit nachlegen</button>':ph===3?'<button class="btn holdbtn" id="bk-out">Herausholen!</button>':'';
+  const ctl=()=>{$('bctl').innerHTML=ph===1?'<button class="btn holdbtn" id="bk-flour">Mehl streuen</button>':ph===2?'<button class="btn holdbtn" id="bk-log">Scheit nachlegen</button>':ph===3?'<button class="btn holdbtn" id="bk-out">Herausholen!</button>':'';
+   if(ph===1)$('bk-flour').addEventListener('pointerdown',e=>{e.preventDefault();if(pause>0)return;stick=Math.max(0,stick-.28);flour=1});
    if(ph===2)$('bk-log').addEventListener('pointerdown',e=>{e.preventDefault();if(pause>0)return;temp+=.11;logs++;arm='up';setTimeout(()=>arm='down',180)});
    if(ph===3)$('bk-out').addEventListener('pointerdown',e=>{e.preventDefault();finish3()})};
   const msg=m=>$('gn').textContent=m;
-  msg('Wische mit dem Finger auf dem Bild hin und her, um den Teig zu kneten.');draw();if(!done)return;
+  msg('Wische auf dem Bild hin und her zum Kneten. Klebt der Teig, tippe «Mehl streuen», aber nicht zu viel.');draw();if(!done)return;ctl();
   const svg=el.querySelector('svg');
   svg.addEventListener('pointerdown',e=>{lastX=e.clientX;try{svg.setPointerCapture(e.pointerId)}catch(_){}});
-  svg.addEventListener('pointermove',e=>{if(ph!==1||lastX==null||pause>0)return;const d=e.clientX-lastX;lastX=e.clientX;knead+=Math.abs(d)/1400;sq=Math.max(-1,Math.min(1,d/12))});
+  svg.addEventListener('pointermove',e=>{if(ph!==1||lastX==null||pause>0)return;const d=e.clientX-lastX;lastX=e.clientX;const f=stick>.8?.12:stick<.2?.35:1;knead+=Math.abs(d)/1500*f;stick=Math.min(1.1,stick+Math.abs(d)/1700);sq=Math.max(-1,Math.min(1,d/12))});
   svg.addEventListener('pointerup',()=>lastX=null);svg.addEventListener('pointercancel',()=>lastX=null);
   const finish3=()=>{if(ph!==3)return;const d=Math.abs(bake-1);s3=d<=.08?1:Math.max(0,1-(d-.08)/.32);ph=4;ctl();draw();end()};
   const end=()=>{over=true;const score=.25*s1+.3*s2+.45*s3;
@@ -839,8 +855,9 @@ const GAMES={
    msg('');setTimeout(()=>done(score,`Teig ${Math.round(s1*100)} % geknetet, Ofen ${Math.round(s2*100)} % der Zeit richtig heiss, das Brot ist ${q}.`),900)};
   loop(dt=>{if(over)return false;
    if(pause>0){pause-=dt;if(pause<=0){t=0;ctl();if(ph===2)msg('Tippe auf «Scheit nachlegen», um die Hitze im grünen Bereich zu halten.');if(ph===3)msg('Tippe auf «Herausholen», wenn das Brot goldbraun ist.')}draw();return}
-   t+=dt;sq*=Math.pow(.02,dt);
-   if(ph===1&&t>=10){s1=Math.min(1,knead);ph=2;pause=1.3;temp=.5;msg(knead>=1?'Der Teig ist fertig! Jetzt den Ofen einheizen.':'Die Zeit ist um. Jetzt den Ofen einheizen.')}
+   t+=dt;sq*=Math.pow(.02,dt);flour=Math.max(0,flour-dt*2);
+   if(ph===1){stick=Math.min(1.1,stick+dt*.02);const w=stick>.8?1:stick<.2?2:0;if(w!==warned){warned=w;msg(w===1?'Der Teig klebt an den Händen! Mehl streuen.':w===2?'Zu viel Mehl, der Teig wird trocken und rissig. Weiterkneten!':'Gut so, weiterkneten.')}}
+   if(ph===1&&t>=10){s1=Math.min(1,knead);ph=2;ctl();pause=1.3;temp=.5;msg(knead>=1?'Der Teig ist fertig! Jetzt den Ofen einheizen.':'Die Zeit ist um. Jetzt den Ofen einheizen.')}
    else if(ph===2){temp=Math.max(0,temp-dt*.07);if(t>1.5){tot++;if(temp>=.55&&temp<=.8)inZone++}if(t>=15){s2=tot?inZone/tot:0;ph=3;pause=1.3;bspeed=.11+.06*(1-s2);msg('Chrischli schiebt das Brot mit der Schaufel in den Ofen.')}}
    else if(ph===3){bake+=dt*bspeed;if(bake>=1.6){s3=0;ph=4;ctl();msg('Oje, das Brot ist verbrannt!');draw();end();return false}}
    draw()});
