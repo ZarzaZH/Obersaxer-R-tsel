@@ -93,7 +93,7 @@ button:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
     <h1>Chrischli in Obersaxen</h1>
     <p id="tally"></p>
     <p class="purse" id="purse" aria-live="polite"></p>
-    <button class="rulesbtn" id="rulesbtn" type="button">Spielregeln</button>
+    <button class="rulesbtn" id="statsbtn" type="button">Tagebuch</button><button class="rulesbtn" id="rulesbtn" type="button">Spielregeln</button>
   </div>
   <div class="pano" id="pano"><svg id="scene" viewBox="0 0 2000 300" role="img" aria-label="Rundgang von Ost nach West mit Pfarrkirche, Kaplaneikirche St. Martin, elf Kapellen und vier Burgen von Obersaxen"></svg></div>
   <p class="swipe">Wischen, um den ganzen Rundgang von Ost nach West zu sehen</p>
@@ -324,6 +324,21 @@ h2.sec{font-size:22px;margin:28px 0 10px}
 .extra h2.sec{display:flex;align-items:center;gap:8px;margin:0 0 4px}.extra h2 .coin{width:24px;height:24px}
 .extra>p{margin:0 0 14px;color:var(--soft);font-size:15px}
 .holdbtn.warn{background:#b23a26;color:#fff;animation:bump .6s infinite}
+.stiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:8px 0 6px}
+.stile{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg);display:flex;flex-direction:column;gap:2px}
+.stile small{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--soft)}
+.stile b{font:700 24px "Zilla Slab",serif;display:flex;align-items:center;gap:6px}.stile b .coin{width:24px;height:24px}
+.stile span{font-size:14px;color:var(--soft)}
+.sbar{height:8px;border-radius:4px;background:var(--line);overflow:hidden;margin-top:6px}.sbar i{display:block;height:100%;background:#3c9a4a;border-radius:4px}
+.sbar.big{height:12px;border-radius:6px;margin-top:4px}
+.stats h3{font-size:20px;margin:22px 0 2px;color:var(--wood)}
+.snote{font-size:14px;color:var(--soft);margin:2px 0 8px}
+.srow{margin:0 0 10px}.shead{display:flex;justify-content:space-between;gap:8px;font-size:16px}.shead span{color:var(--soft);font-size:15px}.srow small{font-size:13px;color:var(--soft)}
+.hist{list-style:none;padding:0;margin:0;display:grid;gap:8px}.hist li{border:1.5px solid var(--line);border-radius:10px;padding:8px 12px}.hist small{display:block;color:var(--soft);font-size:14px}
+.hist .ok{color:#2c7a37;font-weight:700}.hist .no{color:#b23a26;font-weight:700}
+@media(prefers-color-scheme:dark){.hist .ok{color:#7fd38a}.hist .no{color:#ff9a86}}
+@media(max-width:400px){.stiles{grid-template-columns:minmax(0,1fr)}}
+#rulesbtn{margin-left:8px}#statsbtn{margin-left:auto}
 </style>
 <main class="wrap" id="app" aria-live="polite"></main>
 
@@ -428,14 +443,14 @@ function raffView(){
 }
 
 const KEY='obersaxer-raetsel-v5';const needSt=()=>mode==='kurz'?1:2;
-let lit=0,best={},sel=null,crossed=[],gate=null,forest=false,batzen=20,rec=20,mode=null,paid=new Set(),done=[],tagwerk={date:'',paid:{}};
-try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');lit=Math.min(s.lit||0,ST.length);best=s.best||{};crossed=s.crossed||[];gate=s.gate??null;forest=!!s.forest;batzen=s.batzen??20;rec=s.rec??batzen;mode=MODES[s.mode]?s.mode:null;paid=new Set(s.paid||[]);done=s.done||[];tagwerk=s.tagwerk||{date:'',paid:{}}}catch(e){}
-const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({lit,best,crossed,gate,forest,batzen,rec,mode,paid:[...paid],done,tagwerk}))}catch(e){}};
+let lit=0,best={},sel=null,crossed=[],gate=null,forest=false,batzen=20,rec=20,mode=null,paid=new Set(),done=[],tagwerk={date:'',paid:{}},stats={ans:0,right:0,cat:{},earned:0,spent:0,hist:[],start:null,finish:null,since:null,past:[]};
+try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');lit=Math.min(s.lit||0,ST.length);best=s.best||{};crossed=s.crossed||[];gate=s.gate??null;forest=!!s.forest;batzen=s.batzen??20;rec=s.rec??batzen;mode=MODES[s.mode]?s.mode:null;paid=new Set(s.paid||[]);done=s.done||[];tagwerk=s.tagwerk||{date:'',paid:{}};stats=Object.assign({ans:0,right:0,cat:{},earned:0,spent:0,hist:[],start:null,finish:null,since:null,past:[]},s.stats||{})}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify({lit,best,crossed,gate,forest,batzen,rec,mode,paid:[...paid],done,tagwerk,stats}))}catch(e){}};
 const bonus=it=>({rosenkranz:100,kegel:75})[it.k]||40,GOAL=200,START=20;
 const COIN='<svg class="coin" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="9" fill="#e0a91c" stroke="#8a5a0c" stroke-width="1.5"/><circle cx="10" cy="10" r="5.5" fill="none" stroke="#fbe39a" stroke-width="1.3"/></svg>';
 function purse(d){const el=document.getElementById('purse');if(!el)return;el.innerHTML=`${COIN}<b>${batzen}</b> Batzen`;if(d){const f=document.createElement('span');f.className='coinfly '+(d>0?'up':'down');f.textContent=(d>0?'+':'−')+Math.abs(d);el.appendChild(f);el.classList.remove('bump');void el.offsetWidth;el.classList.add('bump');setTimeout(()=>f.remove(),1400)}}
-function earn(n){if(!n)return;batzen+=n;if(batzen>rec)rec=batzen;save();purse(n)}
-function spend(n){batzen-=n;save();purse(-n)}
+function earn(n){if(!n)return;batzen+=n;stats.earned+=n;if(batzen>rec)rec=batzen;save();purse(n)}
+function spend(n){batzen-=n;stats.spent+=n;save();purse(-n)}
 function stationParts(g){const p=[['Neue Station: '+ST[g].n,25]];const it=IT.find(t=>t.at===g);if(it)p.push(['Gegenstand: '+it.n,bonus(it)]);if(g===ST.length-1)p.push(['Am Ziel: Raff abgesetzt',GOAL]);return p}
 function bill(parts){const sum=parts.reduce((a,p)=>a+p[1],0),f=v=>(v>=0?'+':'−')+Math.abs(v);return `<table class="bill"><caption>${COIN} Batzen-Abrechnung</caption>${parts.map(([l,v])=>`<tr><td>${esc(l)}</td><td>${f(v)}</td></tr>`).join('')}<tr class="tot"><td>Total</td><td>${f(sum)}</td></tr></table>`}
 const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
@@ -491,7 +506,7 @@ function scene(){
 }
 
 function blocker(){const b=B.findIndex(b=>b.after+1===lit);return b>=0&&!crossed.includes(b)?b:-1}
-function advanceIfDone(){if(lit<ST.length&&gate==null&&done.length>=needSt()){const g=lit;lit++;sel=null;done=[];const bl=blocker();if(bl>=0)gate=bl;earn(stationParts(g).reduce((a,p)=>a+p[1],0));save();scene()}}
+function advanceIfDone(){if(lit<ST.length&&gate==null&&done.length>=needSt()){const g=lit;lit++;sel=null;done=[];const bl=blocker();if(bl>=0)gate=bl;earn(stationParts(g).reduce((a,p)=>a+p[1],0));if(g===ST.length-1&&!stats.finish)stats.finish={d:new Date().toISOString(),b:batzen};save();scene()}}
 function progress(){if(lit>=ST.length)return '';const s=ST[lit];
   if(gate!=null)return `<p class="lock">Vor dieser Station fliesst ein Bach. Benenne ihn zuerst, dann kannst du die Kategorien für diese Station spielen.</p>`;
   const nm=k=>k==='w'?'Buchstabensalat':k==='m'?'Grosses Rätsel':CATS[k].n;
@@ -520,7 +535,7 @@ function home(){
   <section class="extra"><h2 class="sec">${COIN} Batzen verdienen</h2><p>Diese beiden zählen nicht für die Stationen. Hier verdienst du nur Batzen, zum Beispiel für Tipps.</p><div class="grid">
   <button class="cat mat stone" id="matchgo"><span class="badge">${best.match!=null?best.match+'/'+G.length:G.length}</span><h3>Kapellen zuordnen</h3><small>Alle ${G.length} Kapellen und Kirchen ihrem Ort zuteilen · einmalig 20 Batzen und Pilze und Beeren im Wald</small></button>
   <button class="cat mat stone" id="tagwerk"><span class="badge">${twCount()}/${JOBS.length}</span><h3>Chrischlis Tagwerk</h3><small>Sechs Arbeiten, jede bringt einmal pro Tag 5 bis 30 Batzen · heute ${twCount()} von ${JOBS.length} erledigt</small></button></div></section>
-  <div class="resetbox">${S.askReset?`<p><b>Wirklich ganz neu beginnen?</b> Alle leuchtenden Stationen, überquerten Bäche, Bestwerte, eingelöste Fragen und der Inhalt des Raffs werden gelöscht. Die Batzen beginnen wieder bei 20.</p><div class="row"><button class="btn danger" id="resetyes">Ja, alles zurücksetzen</button><button class="btn alt" id="resetno">Abbrechen</button></div>`:`<button class="btn alt" id="reset">Alle Antworten zurücksetzen und neu beginnen</button>`}</div><p class="sources"><b>Quellen:</b> Alle Fragen, Antworten, Erklärungen und Steckbriefe stammen aus den Jahresheften von Pro Supersaxa, Obersaxen, Jahrgänge ${DATA.span}. Bei jeder Antwort sind Heft, Artikel und gedruckte Seite angegeben. Die Hefte 1987 bis 2015 sind über alle Jahre durchnummeriert, darum stehen dort Seitenzahlen wie S. 1447.</p>`;
+  <div class="resetbox">${S.askReset?`<p><b>Wirklich ganz neu beginnen?</b> Alle leuchtenden Stationen, überquerten Bäche, Bestwerte, eingelöste Fragen und der Inhalt des Raffs werden gelöscht. Die Batzen beginnen wieder bei 20. Chrischlis Tagebuch bleibt erhalten.</p><div class="row"><button class="btn danger" id="resetyes">Ja, alles zurücksetzen</button><button class="btn alt" id="resetno">Abbrechen</button></div>`:`<button class="btn alt" id="reset">Alle Antworten zurücksetzen und neu beginnen</button>`}</div><p class="sources"><b>Quellen:</b> Alle Fragen, Antworten, Erklärungen und Steckbriefe stammen aus den Jahresheften von Pro Supersaxa, Obersaxen, Jahrgänge ${DATA.span}. Bei jeder Antwort sind Heft, Artikel und gedruckte Seite angegeben. Die Hefte 1987 bis 2015 sind über alle Jahre durchnummeriert, darum stehen dort Seitenzahlen wie S. 1447.</p>`;
 }
 
 function scramble(w){const a=[...w];let b;do{b=shuffle(a)}while(b.join('')===w&&new Set(a).size>1);return b}
@@ -599,7 +614,11 @@ function result(){
     S.adv=adv;const parts=[];
     if(pass){parts.push(['Säckli: Antworten',S.earned]);S.keys.forEach(k=>paid.add(k))}else parts.push([S.earned?`Säckli verloren (${S.earned} Batzen), Runde nicht bestanden`:'Runde nicht bestanden',0]);
     if(pass&&adv){parts.push(['Runde bestanden',20]);if(sc===n)parts.push(['Ohne Fehler',30])}if(gained!=null)parts.push(...stationParts(gained));if(S.spent)parts.push(['Tipps und Joker',-S.spent]);
-    earn(parts.filter(p=>p[1]>0).reduce((a,p)=>a+p[1],0));S.fin={gained,blocked,parts};save();scene()}
+    const won=parts.filter(p=>p[1]>0).reduce((a,p)=>a+p[1],0);earn(won);S.fin={gained,blocked,parts};
+    {const c=stats.cat[k]||(stats.cat[k]={a:0,r:0,n:0,best:0,of:0});c.n++;if(sc/n>=(c.of?c.best/c.of:-1)){c.best=sc;c.of=n}
+     stats.hist.unshift({d:new Date().toISOString(),k,sc,n,pass,delta:won-S.spent,kasse:batzen,st:gained!=null?gained+1:null});stats.hist=stats.hist.slice(0,4);
+     if(gained===ST.length-1&&!stats.finish)stats.finish={d:new Date().toISOString(),b:batzen}}
+    save();scene()}
   const {gained,blocked,parts}=S.fin;
   const r=sc/n;
   const msg=sc===n?'Perfekt! Du kennst Obersaxen wie deine Westentasche.':r>=.75?'Sehr gut, du bist ein echter Obersaxer Kenner.':r>=.5?'Gut gemacht. Mit einer zweiten Runde klappt es noch besser.':'Ein Anfang. Lies in den Heften nach und versuch es nochmals.';
@@ -627,6 +646,31 @@ function matchView(){
   <section class="q pop"><p class="tagrow"><b>Kapellen zuordnen</b><span>zählt nicht als Runde</span></p><h2>Wo steht welche Kapelle oder Kirche?</h2><p class="lead">Wähle zu jeder Kapelle und Kirche den Ort, an dem sie steht. Jeder Ort kommt genau einmal vor.</p><div class="match">${rows}</div>${mfb}
   <div class="row">${S.done?'<button class="btn" id="matchgo">Nochmals</button>':`<button class="btn" id="mcheck" ${n<G.length?'disabled':''}>Auswerten</button>`}</div></section>`;
 }
+function statsView(){
+  const fd=iso=>{try{return new Date(iso).toLocaleDateString('de-CH',{day:'numeric',month:'long',year:'numeric'})}catch(e){return ''}};
+  const ft=iso=>{try{const d=new Date(iso);return d.toLocaleDateString('de-CH',{day:'numeric',month:'numeric'})+', '+d.toLocaleTimeString('de-CH',{hour:'2-digit',minute:'2-digit'})}catch(e){return ''}};
+  const nm=k=>k==='w'?'Buchstabensalat':k==='m'?'Grosses Rätsel':CATS[k].n;
+  const totalQ=Q.length+W.length+DATA.who.length,pct=stats.ans?Math.round(stats.right/stats.ans*100):0;
+  const tiles=`<div class="stiles">
+   <div class="stile"><small>Rundgang</small><b>${lit} von ${ST.length}</b><span>Stationen geschafft</span><div class="sbar"><i style="width:${lit/ST.length*100}%"></i></div></div>
+   <div class="stile"><small>Batzen</small><b>${COIN}${batzen}</b><span>Rekord ${rec} · verdient ${stats.earned} · für Tipps ausgegeben ${stats.spent}</span></div>
+   <div class="stile"><small>Fragen</small><b>${stats.ans}</b><span>beantwortet, davon ${pct} % richtig</span></div>
+   <div class="stile"><small>Eingelöst</small><b>${paid.size} von ${totalQ}</b><span>Fragen haben dir schon Batzen gebracht</span><div class="sbar"><i style="width:${paid.size/totalQ*100}%"></i></div></div></div>`;
+  const cats=[...ORDER,'w','m'].map(k=>{const c=stats.cat[k];const p=c&&c.a?Math.round(c.r/c.a*100):null;
+    return `<div class="srow"><div class="shead"><b>${nm(k)}</b><span>${p==null?'noch nicht gespielt':`${p} % richtig`}</span></div><div class="sbar big"><i style="width:${p||0}%;background:${p==null?'transparent':p>=80?'#3c9a4a':p>=50?'#e0a91c':'#d24a2a'}"></i></div>${c&&c.n?`<small>${c.n} ${c.n===1?'Runde':'Runden'} · beste Runde ${c.best} von ${c.of}</small>`:''}</div>`}).join('');
+  const days=stats.start&&stats.finish?Math.max(1,Math.round((new Date(stats.finish.d)-new Date(stats.start))/864e5)+1):0;
+  const hist=stats.hist.length?stats.hist.map(h=>`<li><div><b>${nm(h.k)}</b> <span class="${h.pass?'ok':'no'}">${h.sc} von ${h.n} ${h.pass?'✓ bestanden':'✗ nicht bestanden'}</span>${h.st?` · Station ${h.st} erreicht`:''}</div><small>${ft(h.d)} · ${h.delta>=0?'+':'−'}${Math.abs(h.delta)} Batzen · danach im Geldbeutel: ${h.kasse} Batzen</small></li>`).join(''):'<li><small>Noch keine Runde gespielt.</small></li>';
+  app.innerHTML=`<div class="bar"><button class="btn alt" id="home">Übersicht</button></div><section class="q pop stats"><p class="tagrow"><b>Chrischlis Tagebuch</b><span>Dein Spielstand</span></p><h2>Wie weit bist du?</h2>
+   ${tiles}
+   <h3>Deine Stärken</h3><p class="snote">Anteil richtiger Antworten je Kategorie.</p>${cats}
+   <h3>Verlauf</h3>
+   <p>${stats.start?`Rundgang begonnen am ${fd(stats.start)}.`:'Der Rundgang hat noch nicht begonnen.'}${stats.finish?` <b>Am Ziel beim Saxenstein am ${fd(stats.finish.d)}</b>, nach ${days} ${days===1?'Tag':'Tagen'}, mit ${stats.finish.b} Batzen im Geldbeutel.`:''}</p>
+   <p class="snote">Die letzten 4 Runden:</p><ul class="hist">${hist}</ul>
+   ${stats.past.length?`<p class="snote">Frühere Rundgänge:</p><ul class="hist">${stats.past.map(r=>`<li><b>Am Ziel am ${fd(r.f)}</b><small>${r.s?`begonnen am ${fd(r.s)} · `:''}mit ${r.b} Batzen im Geldbeutel</small></li>`).join('')}</ul>`:''}
+   ${stats.since?`<p class="snote">Gezählt wird seit dem ${fd(stats.since)}.</p>`:''}
+   <div class="row"><button class="btn" id="home">Zur Übersicht</button></div>
+   <div class="resetbox">${S.askDel?`<p><b>Wirklich das ganze Tagebuch löschen?</b> Trefferquoten, Verlauf, frühere Rundgänge und die Summen der verdienten und ausgegebenen Batzen werden gelöscht. Dein Spielstand mit Stationen, Batzen und Raff bleibt erhalten.</p><div class="row"><button class="btn danger" id="delyes">Ja, Tagebuch löschen</button><button class="btn alt" id="delno">Abbrechen</button></div>`:`<button class="btn alt" id="delask">Tagebuch löschen</button>`}</div></section>`;
+}
 function rulesView(){
   const M=Object.values(MODES),nb=' von ';
   app.innerHTML=`<div class="bar"><button class="btn alt" id="home">Übersicht</button></div><section class="q pop rules"><p class="tagrow"><b>Spielregeln</b><span>Kurz erklärt</span></p><h2>So wird gespielt</h2>
@@ -637,7 +681,7 @@ function rulesView(){
   <h3>Batzen</h3><ul><li>Für jede richtige Antwort gibt es Batzen, meist 10. Sie kommen zuerst ins Säckli und erst in den Geldbeutel, wenn du die Runde bestehst.</li><li>Jede Frage bringt nur einmal Batzen.</li><li>Extra-Batzen gibt es für jede bestandene Kategorie (20, ohne Fehler 50), jede geschaffte Station (25), jeden Gegenstand (40 bis 100), einen Bach im ersten Versuch (15), «Kapellen zuordnen» ohne Fehler (20, einmalig) und das Ziel (${GOAL}).</li><li>Tipps kosten Batzen: Tipp 5, beim Buchstabensalat 5 und 10, «Halbe-halbe» 15. Dabei verschwinden zwei falsche Antworten.</li></ul>
   <h3>Chrischlis Tagwerk</h3><p>Hier hilfst du Chrischli bei der Arbeit: Garben an die Kornhiste hängen, Beeren sammeln, pflügen, melken, Holz spalten und Brot backen. Jede Arbeit bringt einmal pro Tag Lohn, je nach Leistung 5 bis 30 Batzen. Danach kannst du ohne Lohn weiterüben. Das Tagwerk zählt nicht für die Stationen.</p>
   <h3>Kapellen zuordnen</h3><p>Eine freiwillige Übung. Wer alle ${G.length} Kapellen und Kirchen richtig zuordnet, bekommt einmalig 20 Batzen und lässt im Wald Pilze und Beeren wachsen.</p>
-  <h3>Speichern</h3><p>Dein Spielstand bleibt auf diesem Gerät. Ganz unten in der Übersicht kannst du alles zurücksetzen.</p>
+  <h3>Tagebuch und Speichern</h3><p>Im «Tagebuch» oben siehst du deinen Fortschritt, deine Stärken und die letzten Runden. Dein Spielstand bleibt auf diesem Gerät. Ganz unten in der Übersicht kannst du das Spiel zurücksetzen, das Tagebuch bleibt dabei erhalten. Löschen kannst du es separat im Tagebuch.</p>
   <div class="row"><button class="btn" id="home">Los geht’s</button></div></section>`;
 }
 // ===== Chrischlis Tagwerk =====
@@ -864,13 +908,13 @@ const GAMES={
  }
 };
 
-function render(){if(twStop&&!(S.v==='job'&&S.run&&!S.res)){twStop();twStop=null}if(S.v==='tagwerk')return tagwerkView();if(S.v==='job')return jobView();if(S.v==='rules')return rulesView();if(S.v==='home')home();else if(S.v==='quiz')quiz();else if(S.v==='gate')gateView();else if(S.v==='match')matchView();else if(S.v==='raff')raffView();else result()}
+function render(){if(S.v==='stats')return statsView();if(twStop&&!(S.v==='job'&&S.run&&!S.res)){twStop();twStop=null}if(S.v==='tagwerk')return tagwerkView();if(S.v==='job')return jobView();if(S.v==='rules')return rulesView();if(S.v==='home')home();else if(S.v==='quiz')quiz();else if(S.v==='gate')gateView();else if(S.v==='match')matchView();else if(S.v==='raff')raffView();else result()}
 const qkey=q=>q.t==='w'?'w:'+q.w:q.t==='who'?'r:'+q.ok:'q:'+q.text;
 function gain(q,r){S.gainKeys=[];S.already=false;if(S.solved)return 0;
   if(q.t==='pair'){let a=0;[0,1,2,3].forEach(j=>{if(q.asg[j]===j){const k='q:'+q.items[j].text;if(paid.has(k))S.already=true;else{a+=5;S.gainKeys.push(k)}}});return a}
   let a=q.t==='num'?(d=>d===0?20:d<=5?15:d<=10?10:0)(Math.abs(q.v-+q.ok)):q.t==='who'?(r?[0,25,15,10][q.shown]:0):(r?10:0);
   if(!a)return 0;const k=qkey(q);if(paid.has(k)){S.already=true;return 0}S.gainKeys=[k];return a}
-function answer(r,solved){const q=S.list[S.i];S.done=true;S.solved=!!solved;S.right=r;if(r)S.score++;S.gain=gain(q,r);S.earned+=S.gain;S.keys.push(...S.gainKeys);S.log.push({r,t:q.t==='w'?q.w:q.t==='pair'?'Paare: '+q.words.map(w=>'«'+w+'»').join(', '):q.text,s:src(q)});render()}
+function answer(r,solved){const q=S.list[S.i];S.done=true;stats.ans++;if(r)stats.right++;{const c=stats.cat[S.k]||(stats.cat[S.k]={a:0,r:0,n:0,best:0,of:0});c.a++;if(r)c.r++}if(!stats.since)stats.since=new Date().toISOString();if(!stats.start)stats.start=new Date().toISOString();S.solved=!!solved;S.right=r;if(r)S.score++;S.gain=gain(q,r);S.earned+=S.gain;S.keys.push(...S.gainKeys);S.log.push({r,t:q.t==='w'?q.w:q.t==='pair'?'Paare: '+q.words.map(w=>'«'+w+'»').join(', '):q.text,s:src(q)});render()}
 function pick(i){if(i>Math.min(lit,ST.length-1))return;sel=i;scene();if(S.v!=='home'){S={v:'home'}}render();const g=document.querySelector(`[data-st="${i}"]`);g&&g.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'});app.scrollIntoView({behavior:'smooth',block:'start'})}
 
 document.getElementById('scene').addEventListener('click',e=>{if(e.target.closest('[data-walker]')){S={v:'raff'};render();app.scrollIntoView({behavior:'smooth',block:'start'});return}const g=e.target.closest('[data-st]');if(g)pick(+g.dataset.st)});
@@ -879,6 +923,7 @@ app.addEventListener('change',e=>{const t=e.target;if(t.dataset.m!=null&&S.v==='
 app.addEventListener('input',e=>{if(e.target.id==='numr'&&S.v==='quiz'){const q=S.list[S.i];q.v=+e.target.value;document.getElementById('numv').textContent=q.v}});
 function showRules(){S={v:'rules'};render();app.scrollIntoView({behavior:'smooth',block:'start'})}
 document.getElementById('rulesbtn').addEventListener('click',showRules);
+document.getElementById('statsbtn').addEventListener('click',()=>{S={v:'stats'};render();app.scrollIntoView({behavior:'smooth',block:'start'})});
 app.addEventListener('click',e=>{
 
   const b=e.target.closest('button');if(!b)return;
@@ -895,7 +940,10 @@ app.addEventListener('click',e=>{
   if(b.id==='again'){start(S.k);return}
   if(b.id==='reset'){S.askReset=true;render();document.getElementById('resetyes')?.scrollIntoView({block:'center',behavior:'smooth'});return}
   if(b.id==='resetno'){S.askReset=false;render();return}
-  if(b.id==='resetyes'){lit=0;best={};sel=null;crossed=[];gate=null;forest=false;batzen=START;rec=START;mode=null;paid=new Set();done=[];tagwerk={date:'',paid:{}};try{localStorage.removeItem(KEY)}catch(e){}save();S={v:'home'};scene();render();window.scrollTo({top:0,behavior:'smooth'});return}
+  if(b.id==='resetyes'){lit=0;best={};sel=null;crossed=[];gate=null;forest=false;batzen=START;rec=START;mode=null;paid=new Set();done=[];tagwerk={date:'',paid:{}};if(stats.finish)stats.past.unshift({s:stats.start,f:stats.finish.d,b:stats.finish.b});stats.past=stats.past.slice(0,5);stats.start=null;stats.finish=null;try{localStorage.removeItem(KEY)}catch(e){}save();S={v:'home'};scene();render();window.scrollTo({top:0,behavior:'smooth'});return}
+  if(b.id==='delask'){S.askDel=true;render();document.getElementById('delyes')?.scrollIntoView({block:'center',behavior:'smooth'});return}
+  if(b.id==='delno'){S.askDel=false;render();return}
+  if(b.id==='delyes'){stats={ans:0,right:0,cat:{},earned:0,spent:0,hist:[],start:null,finish:null,since:null,past:[]};save();S={v:'stats'};render();return}
   if(b.id==='tagwerk'){S={v:'tagwerk'};render();window.scrollTo({top:0,behavior:'smooth'});return}
   if(b.dataset.job){S={v:'job',job:b.dataset.job,run:false};render();window.scrollTo({top:0,behavior:'smooth'});return}
   if(b.id==='jobstart'&&S.v==='job'){S.run=true;render();return}
